@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+html { background: #071a1b; }
+body { color: #e6f4f1; font-family: var(--font-geist-sans), Arial, sans-serif; min-height: 100vh; }
+body::before, body::after { content: ""; position: fixed; width: 55vw; height: 55vw; border-radius: 50%; filter: blur(110px); opacity: 0.3; z-index: -1; pointer-events: none; animation: float 16s ease-in-out infinite alternate; }
+body::before { background: #0d9488; top: -20vw; left: -15vw; }
+body::after { background: #f59e0b; bottom: -28vw; right: -15vw; animation-delay: -8s; }
+
+nav { position: sticky; top: 0; z-index: 10; background: rgb(4 18 19 / 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid #ffffff1a; }
+nav a { padding: 6px 16px; border-radius: 99px; transition: 0.25s; }
+nav a:hover { background: #f59e0b; color: #071a1b; transform: translateY(-2px); }
+
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px; align-content: start; width: 100%; max-width: 1400px !important; margin: auto; padding: 32px 4vw !important; }
+main > * { grid-column: 1 / -1; margin: 0 !important; }
+main > div.rounded.border, main > section { grid-column: auto; align-self: start; }
+main > button { justify-self: start; }
+h1 { font-size: clamp(2rem, 4vw, 3.4rem) !important; line-height: 1.15; }
+h2 { color: #fbbf24; }
+
+main form, main div.rounded.border, main > section { background: rgb(255 255 255 / 0.06); border: 1px solid #ffffff1f !important; border-radius: 18px; padding: 20px !important; backdrop-filter: blur(14px); transition: 0.3s; animation: rise 0.6s ease both; }
+main div.rounded.border:hover, main > section:hover { transform: translateY(-6px); border-color: #f59e0b !important; box-shadow: 0 18px 40px #0007; }
+main > div.rounded.border:nth-child(even) { animation-delay: 0.15s; }
+.whitespace-pre-wrap { max-height: 260px; overflow: auto; }
+
+/* enquiry page: headline left, form right */
+main:has(> form) { grid-template-columns: 1.1fr 1fr; align-content: center; align-items: center; min-height: 85vh; column-gap: 5vw; }
+main:has(> form) > h1 { grid-area: 1 / 1; }
+main:has(> form) > h1::after { content: "Learn job-ready skills. Tell us your goal and our team will guide you."; display: block; margin-top: 18px; font-size: 1.15rem; font-weight: 400; color: #99f6e4; }
+main > form { grid-area: 1 / 2 / span 2; }
+main:has(> form) > p { grid-area: 2 / 1; }
+@media (max-width: 800px) { main:has(> form) { display: flex; flex-direction: column; } }
+
+input:not([type="checkbox"]), select, textarea { background: #0b2a2b !important; color: #e6f4f1 !important; border: 1px solid #ffffff2b !important; border-radius: 10px; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #f59e0b; }
+
+button { background: linear-gradient(110deg, #f59e0b 40%, #fde68a 50%, #f59e0b 60%) 100% / 250% !important; color: #071a1b !important; border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.4s; }
+button:hover { background-position: 0 !important; transform: translateY(-3px); box-shadow: 0 10px 28px #f59e0b66; }
+button:active { transform: scale(0.96); }
+
+section .h-4 { background: linear-gradient(90deg, #14b8a6, #fbbf24); animation: grow 1.2s ease both; transform-origin: left; }
+
+.ai-loader { padding: 24px; border-radius: 18px; background: #04121399; border: 1px solid #f59e0b55; text-align: center; }
+.orb { width: 70px; height: 70px; margin: 0 auto 14px; border-radius: 50%; background: conic-gradient(#14b8a6, #fbbf24, #fb7185, #14b8a6); box-shadow: 0 0 40px #14b8a6; animation: spin 1.1s linear infinite; }
+.ai-loader span { display: block; height: 10px; width: 80%; margin: 10px auto 0; border-radius: 9px; background: linear-gradient(90deg, #0b2a2b, #5eead4, #0b2a2b); background-size: 200%; animation: shimmer 1.3s linear infinite; }
+body:has(.ai-loader) button { pointer-events: none; opacity: 0.6; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes float { to { transform: translate(14vw, 9vw) scale(1.25); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
